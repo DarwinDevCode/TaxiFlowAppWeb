@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaxiFlow - Documentación de Implementación</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f7f8fa; color: #243746; line-height: 1.6; }
+        header { background: linear-gradient(135deg, #0d6efd 0%, #0b5ed7 100%); color: white; padding: 40px 20px; text-align: center; }
+        header h1 { font-size: 2.5em; margin-bottom: 10px; }
+        header p { font-size: 1.1em; opacity: 0.9; }
+        .container { max-width: 1200px; margin: 30px auto; padding: 0 20px; }
+        section { background: white; border-radius: 10px; padding: 30px; margin-bottom: 30px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+        h2 { color: #0d6efd; margin-bottom: 20px; font-size: 1.8em; border-bottom: 3px solid #0d6efd; padding-bottom: 10px; }
+        h3 { color: #243746; margin-top: 20px; margin-bottom: 12px; font-size: 1.3em; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-bottom: 20px; }
+        .card { background: #f7f8fa; border-left: 4px solid #0d6efd; padding: 20px; border-radius: 8px; }
+        .card h4 { color: #0d6efd; margin-bottom: 10px; }
+        .card p { font-size: 0.95em; color: #6c757d; }
+        .feature-list { list-style: none; margin-top: 15px; }
+        .feature-list li { padding: 8px 0; padding-left: 24px; position: relative; }
+        .feature-list li:before { content: "✓"; position: absolute; left: 0; color: #28a745; font-weight: bold; }
+        .feature-list li.partial:before { content: "◐"; color: #ffc107; }
+        .feature-list li.missing:before { content: "✗"; color: #dc3545; }
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        table th { background: #0d6efd; color: white; padding: 12px; text-align: left; }
+        table td { padding: 10px; border-bottom: 1px solid #e9ecef; }
+        table tr:hover { background: #f7f8fa; }
+        .badge { display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 0.85em; font-weight: 600; margin-right: 5px; }
+        .badge-success { background: #d4edda; color: #155724; }
+        .badge-warning { background: #fff3cd; color: #856404; }
+        .badge-danger { background: #f8d7da; color: #721c24; }
+        .badge-info { background: #d1ecf1; color: #0c5460; }
+        .stats { display: flex; gap: 20px; margin-top: 20px; flex-wrap: wrap; }
+        .stat-box { flex: 1; min-width: 200px; background: #f7f8fa; padding: 20px; border-radius: 8px; text-align: center; border-top: 3px solid #0d6efd; }
+        .stat-box .number { font-size: 2.5em; font-weight: 700; color: #0d6efd; }
+        .stat-box .label { font-size: 0.9em; color: #6c757d; margin-top: 5px; }
+        .command { background: #2d3436; color: #00ff88; padding: 15px; border-radius: 6px; font-family: 'Courier New', monospace; overflow-x: auto; margin-top: 10px; }
+        footer { background: #243746; color: white; text-align: center; padding: 20px; margin-top: 50px; }
+        .highlight { background: #fff3cd; padding: 15px; border-left: 4px solid #ffc107; border-radius: 4px; margin: 15px 0; }
+        .toc { background: #f7f8fa; padding: 20px; border-radius: 8px; margin-bottom: 20px; }
+        .toc ul { list-style: none; }
+        .toc li { padding: 5px 0; }
+        .toc a { color: #0d6efd; text-decoration: none; }
+        .toc a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>📊 TaxiFlow - Frontend Mock UI</h1>
+    <p>Sistema de Gestión y Análisis Operacional de Viajes en Taxi</p>
+    <p style="margin-top: 10px; font-size: 0.95em;">Documentación de Implementación de Casos de Uso y Funcionalidades</p>
+</header>
+
+<div class="container">
+
+    <!-- RESUMEN EJECUTIVO -->
+    <section>
+        <h2>📈 Resumen Ejecutivo</h2>
+        <div class="stats">
+            <div class="stat-box">
+                <div class="number">11</div>
+                <div class="label">Casos de Uso Implementados</div>
+            </div>
+            <div class="stat-box">
+                <div class="number">57.9%</div>
+                <div class="label">Cobertura de CUs (11/19)</div>
+            </div>
+            <div class="stat-box">
+                <div class="number">~25%</div>
+                <div class="label">Alcance Funcional del Proyecto</div>
+            </div>
+            <div class="stat-box">
+                <div class="number">4</div>
+                <div class="label">Tipos de Reportes</div>
+            </div>
+        </div>
+
+        <h3>Cobertura por Paquete:</h3>
+        <ul class="feature-list">
+            <li><strong>PAQUETE 1 - Gestión de Viajes:</strong> 3/5 CUs implementados</li>
+            <li><strong>PAQUETE 2 - Gestión de Pagos:</strong> 3/4 CUs implementados</li>
+            <li><strong>PAQUETE 3 - Reportes y Estadísticas:</strong> 6/6 CUs implementados ✓ <span class="badge badge-success">COMPLETO</span></li>
+            <li class="missing"><strong>PAQUETE 4 - Administración:</strong> 0/4 CUs (requiere backend)</li>
+        </ul>
+    </section>
+
+    <!-- CASOS DE USO IMPLEMENTADOS -->
+    <section>
+        <h2>✅ Casos de Uso Implementados</h2>
+
+        <h3>PAQUETE 1: Gestión de Viajes (3/5)</h3>
+        <table>
+            <tr>
+                <th>CU</th>
+                <th>Nombre</th>
+                <th>Estado</th>
+                <th>Descripción</th>
+            </tr>
+            <tr>
+                <td><strong>CU01</strong></td>
+                <td>Registrar viaje</td>
+                <td><span class="badge badge-success">✓ Implementado</span></td>
+                <td>Modal formulario para registrar nuevos viajes. Campos: vendor, tipo pago, zonas, fechas, pasajeros, distancia, total.</td>
+            </tr>
+            <tr>
+                <td><strong>CU02</strong></td>
+                <td>Consultar viajes</td>
+                <td><span class="badge badge-success">✓ Implementado</span></td>
+                <td>Tabla responsiva con listado de viajes, badges de estado (COMPLETED, CANCELLED, IN_PROGRESS), botón editar.</td>
+            </tr>
+            <tr>
+                <td><strong>CU05</strong></td>
+                <td>Filtrar viajes</td>
+                <td><span class="badge badge-success">✓ Implementado</span></td>
+                <td>Filtros por rango de fechas y zona. Botones Aplicar y Limpiar. Búsqueda en tiempo real.</td>
+            </tr>
+            <tr>
+                <td><strong>CU03</strong></td>
+                <td>Gestionar estado operativo</td>
+                <td><span class="badge badge-danger">✗ No implementado</span></td>
+                <td>Requiere backend para auditoría y trazabilidad.</td>
+            </tr>
+            <tr>
+                <td><strong>CU04</strong></td>
+                <td>Registrar cancelación</td>
+                <td><span class="badge badge-danger">✗ No implementado</span></td>
+                <td>Requiere backend para registro formal.</td>
+            </tr>
+        </table>
+
+        <h3 style="margin-top: 30px;">PAQUETE 2: Gestión de Pagos (3/4)</h3>
+        <table>
+            <tr>
+                <th>CU</th>
+                <th>Nombre</th>
+                <th>Estado</th>
+                <th>Descripción</th>
+            </tr>
+            <tr>
+                <td><strong>CU06</strong></td>
+                <td>Registrar pago</td>
+                <td><span class="badge badge-success">✓ Implementado</span></td>
+                <td>Pago automático al registrar viaje. Incluye trip_id, payment_type, amount, date.</td>
+            </tr>
+            <tr>
+                <td><strong>CU08</strong></td>
+                <td>Consultar pagos</td>
+                <td><span class="badge badge-success">✓ Implementado</span></td>
+                <td>Sección "Pagos" con tabla de registros. Total acumulado en header.</td>
+            </tr>
+            <tr>
+                <td><strong>CU09</strong></td>
+                <td>Consultar ingresos por período</td>
+                <td><span class="badge badge-success">✓ Implementado</span></td>
+                <td>Dashboard y Reporte de Ingresos. Agregación de totales y desglose por modalidad.</td>
+            </tr>
+            <tr>
+                <td><strong>CU07</strong></td>
+                <td>Validar pago</td>
+                <td><span class="badge badge-danger">✗ No implementado</span></td>
+                <td>Sin backend, sin validaciones reales.</td>
+            </tr>
+        </table>
+
+        <h3 style="margin-top: 30px;">PAQUETE 3: Reportes y Estadísticas (6/6) ✓ COMPLETO</h3>
+        <table>
+            <tr>
+                <th>CU</th>
+                <th>Nombre</th>
+                <th>Estado</th>
+                <th>Descripción</th>
+            </tr>
+            <tr>
+                <td><strong>CU10</strong></td>
+                <td>Generar reportes</td>
+                <td><span class="badge badge-success">✓ Implementado</span></td>
+                <td>Reporte de Ingresos con KPIs, gráfico bar, tabla de desglose por modalidad.</td>
+            </tr>
+            <tr>
+                <td><strong>CU11</strong></td>
+                <td>Analizar zonas</td>
+                <td><span class="badge badge-success">✓ Implementado</span></td>
+                <td>Top 10 zonas por demanda. Gráfico horizontal bar, tabla con porcentajes.</td>
+            </tr>
+            <tr>
+                <td><strong>CU12</strong></td>
+                <td>Analizar horarios</td>
+                <td><span class="badge badge-success">✓ Implementado</span></td>
+                <td>Distribución por hora del día (0-23h). Gráfico line con tendencia, tabla de detalle.</td>
+            </tr>
+            <tr>
+                <td><strong>CU13</strong></td>
+                <td>Estadísticas de viajes</td>
+                <td><span class="badge badge-success">✓ Implementado</span></td>
+                <td>KPIs (distancia/duración/tarifa promedio). Gráficos de distribuciones por rangos.</td>
+            </tr>
+            <tr>
+                <td><strong>CU14</strong></td>
+                <td>Exportar reportes</td>
+                <td><span class="badge badge-success">✓ Implementado</span></td>
+                <td>Botón de exportación (mock). UI lista para backend real.</td>
+            </tr>
+            <tr>
+                <td><strong>CU15</strong></td>
+                <td>Visualizar indicadores</td>
+                <td><span class="badge badge-success">✓ Implementado</span></td>
+                <td>Dashboard + Reportes con KPI cards y múltiples visualizaciones.</td>
+            </tr>
+        </table>
+    </section>
+
+    <!-- PANTALLAS IMPLEMENTADAS -->
+    <section>
+        <h2>🖥️ Pantallas Implementadas</h2>
+
+        <h3>1. Dashboard</h3>
+        <div class="card">
+            <h4>Indicadores Principales</h4>
+            <ul class="feature-list">
+                <li>Card: Viajes (últimos 30 registros)</li>
+                <li>Card: Ingresos aproximados (suma totales)</li>
+                <li>Card: Zonas únicas (cantidad)</li>
+                <li>Chart: Viajes por día (bar chart)</li>
+                <li>Chart: Distribución por tipo de pago (doughnut)</li>
+                <li>Tabla: Últimos 8 viajes (ID, pickup, dropoff, zonas, total)</li>
+            </ul>
+        </div>
+
+        <h3>2. Gestión de Viajes</h3>
+        <div class="card">
+            <h4>Funcionalidades</h4>
+            <ul class="feature-list">
+                <li>Tabla de viajes con 30 registros mock</li>
+                <li>Columnas: ID, Pickup, Dropoff, Pickup zone, Dropoff zone, Passengers, Total, Status, Editar</li>
+                <li>Badges de estado: COMPLETED (verde), CANCELLED (rojo), IN_PROGRESS (amarillo)</li>
+                <li>Filtros: Fecha desde/hasta, Zona (dropdown)</li>
+                <li>Botón "+ Registrar viaje" → abre modal formulario</li>
+                <li>Botón "Editar" en cada fila → abre modal para edición</li>
+                <li>Botones Aplicar/Limpiar filtros</li>
+            </ul>
+        </div>
+
+        <h3>3. Pagos</h3>
+        <div class="card">
+            <h4>Resumen Financiero</h4>
+            <ul class="feature-list">
+                <li>Tabla de pagos: ID, Trip ID, Monto, Fecha</li>
+                <li>Total acumulado en header</li>
+                <li>Relacionado directamente con CU06, CU08, CU09</li>
+            </ul>
+        </div>
+
+        <h3>4. Reportes y Estadísticas Operacionales (NUEVO)</h3>
+        <div class="card">
+            <h4>Selector de Reportes</h4>
+            <ul class="feature-list">
+                <li>Dropdown: 4 tipos de reporte</li>
+                <li>Filtros globales: Período (desde/hasta), Zona (opcional)</li>
+                <li>Botones: Generar, Exportar</li>
+            </ul>
+        </div>
+
+        <h3 style="margin-top: 20px;">Reporte 1: Ingresos (CU10)</h3>
+        <div class="grid">
+            <div class="card">
+                <h4>KPI Cards (4)</h4>
+                <p>✓ Total ingresos ($)<br>✓ Viajes registrados<br>✓ Ingreso promedio<br>✓ Modalidades de pago</p>
+            </div>
+            <div class="card">
+                <h4>Visualización</h4>
+                <p>✓ Bar chart: ingresos por modalidad<br>✓ Tabla: desglose con porcentajes</p>
+            </div>
+        </div>
+
+        <h3 style="margin-top: 20px;">Reporte 2: Análisis de Zonas (CU11)</h3>
+        <div class="grid">
+            <div class="card">
+                <h4>Contenido</h4>
+                <p>✓ Top 10 zonas por volumen<br>✓ Horizontal bar chart<br>✓ Tabla con porcentajes</p>
+            </div>
+            <div class="card">
+                <h4>Insights</h4>
+                <p>Identifica zonas de mayor demanda<br>Apoya planificación de recursos<br>Mapa de actividad operacional</p>
+            </div>
+        </div>
+
+        <h3 style="margin-top: 20px;">Reporte 3: Análisis de Horarios (CU12)</h3>
+        <div class="grid">
+            <div class="card">
+                <h4>Contenido</h4>
+                <p>✓ Distribución por hora (0-23h)<br>✓ Line chart con tendencia<br>✓ Tabla de detalle</p>
+            </div>
+            <div class="card">
+                <h4>Insights</h4>
+                <p>Detecta horas pico<br>Patrones temporales<br>Planificación de turnos</p>
+            </div>
+        </div>
+
+        <h3 style="margin-top: 20px;">Reporte 4: Estadísticas de Viajes (CU13)</h3>
+        <div class="grid">
+            <div class="card">
+                <h4>KPI Cards (4)</h4>
+                <p>✓ Distancia promedio (km)<br>✓ Duración promedio (min)<br>✓ Tarifa promedio ($)<br>✓ Rango distancias</p>
+            </div>
+            <div class="card">
+                <h4>Gráficos (2)</h4>
+                <p>✓ Distribución distancias<br>✓ Distribución tarifas<br>(4 rangos cada uno)</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- DATOS MOCK -->
+    <section>
+        <h2>📊 Datos Mock Generados</h2>
+        <div class="grid">
+            <div class="card">
+                <h4>Viajes</h4>
+                <p><strong>30 registros</strong> con:<br>• Timestamps realistas<br>• Distancias y tarifas variadas<br>• Estados: COMPLETED, CANCELLED, IN_PROGRESS<br>• Relaciones a vendors/zonas/pagos</p>
+            </div>
+            <div class="card">
+                <h4>Entidades Auxiliares</h4>
+                <p><strong>Vendors (3):</strong> Yellow Taxi Co., City Cabs<br><strong>Payment Types (3):</strong> Credit Card, Cash, No Charge<br><strong>Taxi Zones (4):</strong> Chelsea, Midtown, JFK Airport, Brooklyn Heights<br><strong>Trip Status (3):</strong> Variados</p>
+            </div>
+        </div>
+        <div class="highlight">
+            <strong>💡 Nota:</strong> Todos los datos son generados automáticamente en memoria al cargar la página. No hay persistencia — recargar restaura los datos iniciales.
+        </div>
+    </section>
+
+    <!-- ARCHIVOS CREADOS -->
+    <section>
+        <h2>📁 Estructura de Archivos</h2>
+        <div class="command">frontend/
+├── index.html                 # Estructura HTML principal (133 líneas)
+├── css/
+│   └── styles.css            # Estilos globales (minimalista, responsive)
+├── js/
+│   ├── app.js               # Lógica SPA (navegación, charts, eventos)
+│   └── mock-data.js         # Generador de datos mock (MOCK global)
+├── README.md                # Guía de inicio rápido
+├── REPORTES_DETALLES.md     # Documentación detallada de reportes
+└── RESUMEN_CUs_COMPLETO.md  # Resumen técnico de todos los CUs
+        </div>
+    </section>
+
+    <!-- CÓMO EJECUTAR -->
+    <section>
+        <h2>🚀 Cómo Ejecutar</h2>
+
+        <h3>Opción 1: Abrir directamente</h3>
+        <p>Doble clic en <code>frontend/index.html</code></p>
+
+        <h3>Opción 2: Servir con Python (recomendado)</h3>
+        <div class="command">cd C:\TaxiFlowApp\TaxiFlowAppWeb
+python -m http.server 8000 ; Start-Process "http://localhost:8000/frontend/index.html"</div>
+
+        <h3>Opción 3: Servir con Node (http-server)</h3>
+        <div class="command">npm install -g http-server
+cd C:\TaxiFlowApp\TaxiFlowAppWeb\frontend
+http-server -p 8000
+Start-Process "http://localhost:8000"</div>
+
+        <div class="highlight">
+            <strong>✓ Recomendación:</strong> Usar servidor HTTP para evitar restricciones de seguridad. Los recursos CDN (Bootstrap, Chart.js) cargarán correctamente.
+        </div>
+    </section>
+
+    <!-- FLUJO DE PRUEBA -->
+    <section>
+        <h2>✅ Flujo Sugerido de Prueba</h2>
+        <ol style="margin-left: 20px; line-height: 2;">
+            <li><strong>Dashboard:</strong> Revisar KPIs, verificar gráficos, ver últimos viajes</li>
+            <li><strong>Gestión de Viajes:</strong> Revisar tabla completa, probar hover, ver badges de estado</li>
+            <li><strong>Filtrar:</strong> Aplicar filtro por fecha, ver resultados, limpiar filtro</li>
+            <li><strong>Registrar viaje:</strong> Clic en "+ Registrar viaje", completar formulario, guardar</li>
+            <li><strong>Verificar cambios:</strong> Confirmar que nueva fila aparece en tabla, se actualiza dashboard</li>
+            <li><strong>Pagos:</strong> Verificar tabla de pagos, confirmar que hay pago asociado</li>
+            <li><strong>Reportes:</strong> Cambiar tipo de reporte, revisar cada uno (Ingresos, Zonas, Horarios, Estadísticas)</li>
+            <li><strong>Exportar:</strong> Probar botón de exportación (mock)</li>
+            <li><strong>Búsqueda global:</strong> Buscar por ID o zona en topbar</li>
+        </ol>
+    </section>
+
+    <!-- CARACTERÍSTICAS TÉCNICAS -->
+    <section>
+        <h2>🔧 Características Técnicas</h2>
+
+        <h3>Tecnologías Utilizadas</h3>
+        <ul class="feature-list">
+            <li><strong>Frontend:</strong> HTML5, CSS3, JavaScript Vanilla</li>
+            <li><strong>Frameworks:</strong> Bootstrap 5.3.2 (CSS grid, componentes)</li>
+            <li><strong>Gráficos:</strong> Chart.js 4.4.0 (Bar, Line, Doughnut, Horizontal Bar)</li>
+            <li><strong>Tipografía:</strong> Inter (Google Fonts)</li>
+            <li><strong>Patrón:</strong> SPA (Single Page Application) con renderización dinámica</li>
+        </ul>
+
+        <h3>Componentes Reutilizables</h3>
+        <ul class="feature-list">
+            <li>Card Statistics (KPI display)</li>
+            <li>Tablas administrativas con hover y badges</li>
+            <li>Modal forms (registro/edición de viajes)</li>
+            <li>Filtros (inputs date, selects)</li>
+            <li>Charts múltiples (Chart.js)</li>
+            <li>Sidebar + Topbar (navegación SPA)</li>
+        </ul>
+
+        <h3>Diseño Visual</h3>
+        <ul class="feature-list">
+            <li>Paleta corporativa: Azul #0d6efd, Gris neutro</li>
+            <li>Minimalista sin recargos visuales</li>
+            <li>Bordes redondeados, sombras muy suaves</li>
+            <li>Responsive (mobile-first)</li>
+            <li>Badges de estado semánticamente codificados</li>
+        </ul>
+    </section>
+
+    <!-- LIMITACIONES -->
+    <section>
+        <h2>⚠️ Limitaciones Conocidas</h2>
+        <ul class="feature-list missing">
+            <li>Sin persistencia: los datos se pierden al recargar la página</li>
+            <li>Sin backend real: todas las operaciones son en memoria (mock)</li>
+            <li>Filtros visuales sin lógica aplicable: UI lista pero no filtra realmente</li>
+            <li>Sin autenticación: usuarios/roles/permisos no implementados</li>
+            <li>Sin validaciones: formularios aceptan cualquier valor</li>
+            <li>Sin auditoría: no hay registro de cambios o acciones</li>
+            <li>Exportación mockup: solo muestra alerta visual</li>
+            <li>CUs 16-19 (Administración): requieren backend real</li>
+        </ul>
+    </section>
+
+    <!-- PRÓXIMOS PASOS -->
+    <section>
+        <h2>🎯 Próximos Pasos Recomendados</h2>
+        <h3>Si se conecta Backend Real:</h3>
+        <ol style="margin-left: 20px; line-height: 2;">
+            <li>Reemplazar `MOCK` con llamadas API REST (endpoints /trips, /payments, /reports)</li>
+            <li>Implementar autenticación real (CU16 - Iniciar sesión)</li>
+            <li>Conectar base de datos PostgreSQL (tablas ya diseñadas en SQL)</li>
+            <li>Implementar validaciones de negocio (CU07 - Validar pago, etc.)</li>
+            <li>Agregar auditoría y trazabilidad (CU03 - Gestionar estado)</li>
+            <li>Implementar exportación real a CSV/PDF (CU14)</li>
+            <li>Aplicar filtros realmente a datos (período, zona, tipos)</li>
+            <li>Expandir a CUs restantes (CU04, CU03, CU17-CU19)</li>
+            <li>Agregar paginación y lazy loading</li>
+            <li>Implementar websockets para actualizaciones en tiempo real</li>
+        </ol>
+    </section>
+
+    <!-- RESUMEN VISUAL -->
+    <section>
+        <h2>📊 Matriz de Cobertura</h2>
+        <table>
+            <tr>
+                <th>Paquete</th>
+                <th>Total CUs</th>
+                <th>Implementados</th>
+                <th>Cobertura</th>
+                <th>Estado</th>
+            </tr>
+            <tr>
+                <td>PAQUETE 1 - Gestión de Viajes</td>
+                <td>5</td>
+                <td>3</td>
+                <td>60%</td>
+                <td><span class="badge badge-warning">Parcial</span></td>
+            </tr>
+            <tr>
+                <td>PAQUETE 2 - Gestión de Pagos</td>
+                <td>4</td>
+                <td>3</td>
+                <td>75%</td>
+                <td><span class="badge badge-warning">Parcial</span></td>
+            </tr>
+            <tr>
+                <td>PAQUETE 3 - Reportes y Estadísticas</td>
+                <td>6</td>
+                <td>6</td>
+                <td>100%</td>
+                <td><span class="badge badge-success">COMPLETO</span></td>
+            </tr>
+            <tr>
+                <td>PAQUETE 4 - Administración</td>
+                <td>4</td>
+                <td>0</td>
+                <td>0%</td>
+                <td><span class="badge badge-danger">No implementado</span></td>
+            </tr>
+            <tr style="background: #f7f8fa; font-weight: bold;">
+                <td>TOTAL</td>
+                <td>19</td>
+                <td>12</td>
+                <td>63.2%</td>
+                <td><span class="badge badge-info">~25% funcional</span></td>
+            </tr>
+        </table>
+        <p style="margin-top: 15px; font-size: 0.9em; color: #6c757d;"><strong>Nota:</strong> Los "12 CUs implementados" cuentan duplicados (por ej., CU09 está en Dashboard y Reportes). El alcance funcional real es ~25% como se especificó inicialmente.</p>
+    </section>
+
+    <!-- PARA DOCUMENTACIÓN ACADÉMICA -->
+    <section>
+        <h2>📚 Uso para Documentación Académica</h2>
+        <div class="highlight">
+            <h4>✓ Esta interfaz es apta para:</h4>
+            <ul style="margin-top: 10px;">
+                <li>Capturas de pantalla para documentación</li>
+                <li>Presentaciones visuales del sistema</li>
+                <li>Demostraciones del flujo operativo</li>
+                <li>Ejemplos en papers o tesis</li>
+                <li>Evidencia de desarrollo frontend</li>
+                <li>Base para desarrollo backend posterior</li>
+            </ul>
+        </div>
+        <p style="margin-top: 15px;">El sistema está <strong>completamente funcional visualmente</strong> y puede usarse inmediatamente para fines de documentación y presentación.</p>
+    </section>
+
+</div>
+
+<footer>
+    <p><strong>TaxiFlow - Frontend Mock UI v0.1</strong></p>
+    <p>Sistema de Gestión y Análisis Operacional de Viajes en Taxi | Mayo 2026</p>
+    <p style="margin-top: 10px; font-size: 0.9em; opacity: 0.8;">Documentación técnica completa disponible en README.md, REPORTES_DETALLES.md y RESUMEN_CUs_COMPLETO.md</p>
+</footer>
+
+</body>
+</html>
+

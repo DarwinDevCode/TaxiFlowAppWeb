@@ -1,0 +1,242 @@
+================================================================================
+                    📖 ÍNDICE DE DOCUMENTACIÓN - TAXIFLOW
+================================================================================
+
+Bienvenido a la documentación completa del proyecto TaxiFlow Frontend Mock UI.
+
+Selecciona el documento que necesites según tu propósito:
+
+================================================================================
+📌 INICIO RÁPIDO
+================================================================================
+
+1. 🚀 ¿Quieres ejecutar la aplicación YA?
+   → Lee: README.md
+   Tiempo: 2 minutos
+
+   Contiene:
+   • Instrucciones paso a paso para ejecutar
+   • Requisitos (Python o Node)
+   • Links directo a archivos
+
+2. 📊 ¿Quieres ver qué pantallas hay?
+   → Lee: GUIA_VISUAL_PANTALLAS.md
+   Tiempo: 5 minutos
+
+   Contiene:
+   • Descripción visual de cada pantalla
+   • Qué datos ves en cada sección
+   • Elementos interactivos
+   • Checklist de prueba
+
+3. ✨ ¿Quieres un resumen rápido del proyecto?
+   → Lee: RESUMEN_EJECUTIVO.txt
+   Tiempo: 10 minutos
+
+   Contiene:
+   • Resumen de CUs implementados
+   • Datos mock disponibles
+   • Estructura de archivos
+   • Limitaciones conocidas
+
+================================================================================
+📚 DOCUMENTACIÓN TÉCNICA
+================================================================================
+
+4. 🔍 ¿Quieres detalles técnicos de REPORTES?
+   → Lee: REPORTES_DETALLES.md
+   Tiempo: 15 minutos
+
+   Contiene:
+   • Explicación de los 4 tipos de reportes
+   • CUs cubiertos (CU10-CU15)
+   • Arquitectura técnica
+   • Mapeo a base de datos
+   • Mejoras futuras
+
+5. 📋 ¿Quieres un análisis exhaustivo de TODOS LOS CUs?
+   → Lee: RESUMEN_CUs_COMPLETO.md
+   Tiempo: 20 minutos
+
+   Contiene:
+   • Mapeo detallado CU → UI
+   • Cobertura por paquete
+   • Indicadores y métricas
+   • Limitaciones
+   • Recomendaciones futuras
+
+6. 🎨 ¿Quieres ver la documentación visual?
+   → Abre: DOCUMENTACION.html
+   Tiempo: 5 minutos (interactivo)
+
+   Contiene:
+   • Interfaz visual completa
+   • Matrices de cobertura
+   • Tabla de CUs implementados
+   • Instrucciones paso a paso
+   • Estadísticas ejecutivas
+
+================================================================================
+🎯 POR PROPÓSITO
+================================================================================
+
+SI NECESITAS...                          ABRE...
+─────────────────────────────────────────────────────────────────────────────
+
+Ejecutar la aplicación                   README.md
+Captura de pantallas                     Ejecuta + GUIA_VISUAL_PANTALLAS.md
+Presentación visual del sistema          DOCUMENTACION.html
+Documentación académica                  RESUMEN_CUs_COMPLETO.md
+Explicar reportes específicos            REPORTES_DETALLES.md
+Resumen ejecutivo rápido                 RESUMEN_EJECUTIVO.txt
+Entrega final del proyecto               Este archivo + ENTREGA_FINAL.txt
+Información sobre datos mock             RESUMEN_EJECUTIVO.txt
+Matriz de cobertura                      DOCUMENTACION.html o RESUMEN_CUs_COMPLETO.md
+Cómo ejecutar en tu PC                   README.md
+Qué ver en cada pantalla                 GUIA_VISUAL_PANTALLAS.md
+
+================================================================================
+📁 ESTRUCTURA DE ARCHIVOS
+================================================================================
+
+frontend/
+│
+├── 🌐 APLICACIÓN
+│   ├── index.html                    # SPA principal
+│   ├── css/styles.css                # Estilos globales
+│   ├── js/app.js                     # Lógica SPA
+│   └── js/mock-data.js               # Datos mock
+│
+├── 📖 DOCUMENTACIÓN
+│   ├── README.md                     # Guía de inicio (LEER PRIMERO)
+│   ├── GUIA_VISUAL_PANTALLAS.md      # Qué ver en cada sección
+│   ├── DOCUMENTACION.html            # Documentación visual completa
+│   ├── RESUMEN_EJECUTIVO.txt         # Resumen textual ejecutivo
+│   ├── RESUMEN_CUs_COMPLETO.md       # Análisis exhaustivo de CUs
+│   ├── REPORTES_DETALLES.md          # Detalles técnicos de reportes
+│   ├── ENTREGA_FINAL.txt             # Resumen de entrega
+│   └── INDEX_DOCUMENTACION.txt       # Este archivo
+
+================================================================================
+✅ CHECKLIST DE LECTURA
+================================================================================
+
+Opción 1: "Solo quiero ejecutar la aplicación"
+  □ Leo README.md (2 min)
+  □ Sigo los pasos para ejecutar
+  □ Pruebo las 4 pantallas
+  □ ¡Listo!
+
+Opción 2: "Necesito presentar/documentar el proyecto"
+  □ Leo RESUMEN_EJECUTIVO.txt (10 min)
+  □ Abro DOCUMENTACION.html en navegador (5 min)
+  □ Ejecuto la app y tomo capturas
+  □ Leo GUIA_VISUAL_PANTALLAS.md para anotaciones
+  □ ¡Listo para presentar!
+
+Opción 3: "Debo escribir documentación académica"
+  □ Leo RESUMEN_CUs_COMPLETO.md (20 min)
+  □ Consulto REPORTES_DETALLES.md para CU10-CU15 (10 min)
+  □ Abro DOCUMENTACION.html para tablas de cobertura
+  □ Ejecuto la app y agrego capturas
+  □ ¡Listo para tesis!
+
+Opción 4: "Voy a desarrollar el backend después"
+  □ Leo RESUMEN_CUs_COMPLETO.md (20 min)
+  □ Reviso REPORTES_DETALLES.md "Próximos Pasos" (5 min)
+  □ Estudio la estructura de archivos en app.js
+  □ ¡Listo para conectar APIs!
+
+================================================================================
+🚀 INICIO RÁPIDO (60 SEGUNDOS)
+================================================================================
+
+1. Abre PowerShell
+2. Ejecuta:
+
+   cd C:\TaxiFlowApp\TaxiFlowAppWeb
+   python -m http.server 8000 ; Start-Process "http://localhost:8000/frontend/index.html"
+
+3. El navegador abrirá la aplicación
+4. ¡Comienza a explorar las 4 pantallas!
+
+Para detener: Ctrl+C en PowerShell
+
+================================================================================
+💡 TIPS
+================================================================================
+
+• Los datos mock se generan automáticamente al cargar la página
+• Recargar la página restaura los datos iniciales
+• Todo funciona sin backend ni base de datos
+• Puedes hacer capturas directamente del navegador
+• Los archivos HTML de documentación se abren en cualquier navegador
+
+================================================================================
+❓ PREGUNTAS FRECUENTES
+================================================================================
+
+P: ¿Cómo ejecuto la app?
+R: Lee README.md — tiene instrucciones paso a paso
+
+P: ¿Funciona sin internet?
+R: La app sí, pero Chart.js y Bootstrap se cargan desde CDN
+   Si no tienes internet, descárgalos localmente
+
+P: ¿Puedo modificar el código?
+R: Sí. app.js contiene la lógica. mock-data.js contiene los datos
+
+P: ¿Cómo agrego más datos?
+R: Modifica el generador de datos en mock-data.js
+
+P: ¿Funciona en móvil?
+R: Sí. El diseño es responsive
+
+P: ¿Dónde está la documentación completa?
+R: Abra DOCUMENTACION.html en el navegador
+
+P: ¿Cuántos CUs están implementados?
+R: 11 de 19 (57.9%), pero ~25% del alcance funcional
+
+P: ¿Puedo conectar una BD real?
+R: Sí. Reemplaza los calls a MOCK con APIs REST en app.js
+
+================================================================================
+📞 RESUMEN DE CONTENIDOS
+================================================================================
+
+README.md
+  → Guía de instalación y ejecución
+
+DOCUMENTACION.html
+  → Documentación visual profesional con tablas y estadísticas
+
+RESUMEN_EJECUTIVO.txt
+  → Resumen de 3 páginas del proyecto completo
+
+GUIA_VISUAL_PANTALLAS.md
+  → Descripción visual de qué ver en cada pantalla
+
+RESUMEN_CUs_COMPLETO.md
+  → Análisis académico exhaustivo de todos los CUs
+
+REPORTES_DETALLES.md
+  → Técnica y detalles de los 4 reportes (CU10-CU15)
+
+ENTREGA_FINAL.txt
+  → Resumen de entrega del proyecto
+
+INDEX_DOCUMENTACION.txt
+  → Este archivo (guía de navegación)
+
+================================================================================
+
+🎉 ¡Proyecto TaxiFlow Frontend Mock UI - v0.1 - COMPLETO!
+
+Versión: 0.1
+Fecha: 2026-05-27
+Alcance: ~25% funcional del proyecto
+Estado: ✓ COMPLETADO Y LISTO PARA USAR
+
+================================================================================
+
